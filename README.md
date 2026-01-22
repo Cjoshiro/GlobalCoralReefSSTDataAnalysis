@@ -98,6 +98,8 @@ Both scripts generate interactive HTML visualizations that open in your default 
 - Hover over points to see exact temperature and health status
 - Export visualizations as static images
 
+<img width="1434" height="842" alt="image" src="https://github.com/user-attachments/assets/ed086e71-e929-4958-a086-2cfa274695eb" />
+
 ---
 
 *Built for ocean conservation and coral reef monitoring* 🌊
