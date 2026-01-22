@@ -59,9 +59,36 @@ python coral_health_map.py
 python data.py
 ```
 
+## Working with NetCDF Files
+
+This project uses **NetCDF (Network Common Data Form)** files, a self-describing, machine-independent data format commonly used for scientific datasets, especially in climate and oceanographic research.
+
+### What are NetCDF files?
+
+NetCDF files (`.nc`) are designed to store large multidimensional arrays (like temperature data across latitude, longitude, and time) along with metadata describing the data. They're the standard format for distributing satellite and climate data.
+
+### Key features of the implementation:
+
+- **Data extraction**: Uses the `netCDF4` Python library to read multidimensional arrays (lat, lon, time, SST)
+- **Metadata handling**: Automatically applies scale factors and offsets to convert raw integer values to actual temperatures
+- **Efficient processing**: Handles large datasets (1800+ time steps, high spatial resolution) through downsampling
+- **Masked arrays**: Properly handles missing data and land masks using NumPy masked arrays
+- **Time conversion**: Converts NetCDF time format (days since 1981-12-31) to readable dates
+
+### Data structure:
+```python
+# Variables in cortadv6_FilledSST.nc:
+- FilledSST: 3D array (time, lat, lon) - daily SST measurements
+- FilledSSTmean: 2D array (lat, lon) - historical mean baseline
+- lat, lon: Coordinate arrays
+- time: Days since base date (1981-12-31)
+```
+
 ## Data Source
 
 Uses NOAA Coral Reef Watch's CoralTemp v6 dataset, which provides daily 5km resolution sea surface temperature measurements derived from satellite observations.
+
+**Note**: The raw NetCDF data file (~1-2 GB) is not included in this repository. Download it from [NOAA Coral Reef Watch](https://coralreefwatch.noaa.gov/product/5km/index_5km_sst.php) and place it in the `raw_data/` directory.
 
 ## Visualization Output
 
