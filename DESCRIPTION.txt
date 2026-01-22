@@ -1,0 +1,1 @@
+Interactive visualization tool for analyzing global sea surface temperatures and coral reef bleaching risk using NOAA satellite data (1982-2017). Features anomaly-based health classification and animated heatmaps.
